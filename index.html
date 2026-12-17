@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="حضور العمال - سما الهاشم">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="سما الهاشم">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>حضور العمال - سما الهاشم</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+    #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+    #fallback {
+      position: fixed; inset-inline: 12px; bottom: 12px; z-index: 2;
+      padding: 10px 14px; border-radius: 12px; background: #17345f;
+      color: white; text-align: center; font: 14px Tahoma, Arial, sans-serif;
+    }
+    #fallback a { color: white; }
+  </style>
+</head>
+<body>
+  <iframe id="app" title="حضور العمال - سما الهاشم"
+    src="https://script.google.com/macros/s/AKfycbyKpf3gDCpnwwZWWtdmKZZykYd1_EPTwcKmAo67Y3MsRuv5va9Uu2OV6K0EDNUjB-W1Lw/exec"
+    allow="clipboard-read; clipboard-write; geolocation"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div id="fallback">
+    إذا لم يظهر التطبيق، <a href="https://script.google.com/macros/s/AKfycbyKpf3gDCpnwwZWWtdmKZZykYd1_EPTwcKmAo67Y3MsRuv5va9Uu2OV6K0EDNUjB-W1Lw/exec" target="_blank" rel="noopener">افتحه مباشرةً</a>.
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
